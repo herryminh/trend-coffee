@@ -1,0 +1,107 @@
+<h2>📊 Doanh thu</h2>
+
+<!-- FILTER -->
+<form method="GET" class="mb-3">
+    <select name="filter" class="form-select" onchange="this.form.submit()">
+
+        <option value="">Tất cả</option>
+
+        <!-- Tuần này -->
+        <option value="week" {{#if (eq filter "week")}}selected{{/if}}>
+            Tuần này
+        </option>
+
+        <!-- 📅 THÁNG 1 - 12 -->
+        <option value="month_1"  {{#if (eq filter "month_1")}}selected{{/if}}>Tháng 1</option>
+        <option value="month_2"  {{#if (eq filter "month_2")}}selected{{/if}}>Tháng 2</option>
+        <option value="month_3"  {{#if (eq filter "month_3")}}selected{{/if}}>Tháng 3</option>
+        <option value="month_4"  {{#if (eq filter "month_4")}}selected{{/if}}>Tháng 4</option>
+        <option value="month_5"  {{#if (eq filter "month_5")}}selected{{/if}}>Tháng 5</option>
+        <option value="month_6"  {{#if (eq filter "month_6")}}selected{{/if}}>Tháng 6</option>
+        <option value="month_7"  {{#if (eq filter "month_7")}}selected{{/if}}>Tháng 7</option>
+        <option value="month_8"  {{#if (eq filter "month_8")}}selected{{/if}}>Tháng 8</option>
+        <option value="month_9"  {{#if (eq filter "month_9")}}selected{{/if}}>Tháng 9</option>
+        <option value="month_10" {{#if (eq filter "month_10")}}selected{{/if}}>Tháng 10</option>
+        <option value="month_11" {{#if (eq filter "month_11")}}selected{{/if}}>Tháng 11</option>
+        <option value="month_12" {{#if (eq filter "month_12")}}selected{{/if}}>Tháng 12</option>
+
+        <!-- Năm -->
+        <option value="year" {{#if (eq filter "year")}}selected{{/if}}>
+            Năm nay
+        </option>
+
+        <option value="last_year" {{#if (eq filter "last_year")}}selected{{/if}}>
+            Năm trước
+        </option>
+
+    </select>
+</form>
+
+<!-- KPI -->
+<div class="row mb-4">
+
+    <div class="col">
+        <div class="card p-3">
+            <h5>Thu nhập</h5>
+            <h3 style="color:green">{{income}}</h3>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card p-3">
+            <h5>Chi tiêu</h5>
+            <h3 style="color:red">{{expense}}</h3>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card p-3">
+            <h5>Lợi nhuận</h5>
+
+            {{#if (gte profit 0)}}
+                <h3 style="color:green">+{{profit}}</h3>
+            {{else}}
+                <h3 style="color:red">{{profit}}</h3>
+            {{/if}}
+
+        </div>
+    </div>
+
+</div>
+
+<!-- TABLE -->
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Ngày</th>
+            <th>Danh mục</th>
+            <th>Loại</th>
+            <th>Số tiền</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {{#each transactions}}
+        <tr>
+            <td>{{this.date}}</td>
+            <td>{{this.category.name}}</td>
+
+            <td>
+                {{#if (eq this.type "income")}}
+                    <span style="color:green">Thu</span>
+                {{else}}
+                    <span style="color:red">Chi</span>
+                {{/if}}
+            </td>
+
+            <td>
+                {{#if (eq this.type "income")}}
+                    <span style="color:green">+{{this.amount}}</span>
+                {{else}}
+                    <span style="color:red">-{{this.amount}}</span>
+                {{/if}}
+            </td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>

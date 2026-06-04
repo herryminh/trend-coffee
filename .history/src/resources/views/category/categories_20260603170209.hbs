@@ -1,0 +1,31 @@
+<div class="card shadow p-4 m-5">
+    <h2>Danh mục</h2>
+
+    <a href="/categories/create" class="btn btn-primary mb-3">
+        Thêm danh mục
+    </a>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Tên</th>
+                <th>Loại</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {{#each categories}}
+            <tr>
+                <td>{{this.name}}</td>
+                <td>
+                    {{#if (eq this.type "income")}}
+                        <span style="color:green">Thu</span>
+                    {{else}}
+                        <span style="color:red">Chi</span>
+                    {{/if}}
+                </td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+</div>

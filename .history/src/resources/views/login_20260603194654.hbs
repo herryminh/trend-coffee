@@ -1,0 +1,36 @@
+<div class="container-fluid py-5" style="max-width: 450px; margin: 0 auto;">
+
+    <div class="text-center mb-4">
+        <h2 class="fw-bold text-dark mb-1">🔐 FinanceApp</h2>
+        <p class="text-secondary mb-0">Vui lòng đăng nhập để quản lý tài chính</p>
+    </div>
+
+    <div class="card border border-light-subtle shadow rounded-3 overflow-hidden">
+        <div class="bg-primary" style="height: 5px;"></div>
+        <div class="card-body p-4 bg-white">
+
+            {{#if error}}
+                <div class="alert alert-danger py-2 fw-semibold text-center fs-6" role="alert">
+                    ❌ {{error}}
+                </div>
+            {{/if}}
+
+            <form method="POST" action="/login">
+                <div class="mb-3">
+                    <label class="form-label fw-bold text-dark mb-1">Tên tài khoản</label>
+                    <input type="text" name="userName" class="form-control border-secondary py-2" placeholder="Nhập tên tài khoản" required>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold text-dark mb-1">Mật khẩu</label>
+                    <input type="password" name="password" class="form-control border-secondary py-2" placeholder="Nhập mật khẩu" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold shadow-sm py-2 fs-6">
+                    Đăng nhập hệ thống 🚪
+                </button>
+            </form>
+
+        </div>
+    </div>
+</div>

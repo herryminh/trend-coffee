@@ -1,0 +1,65 @@
+
+<div class="card shadow p-4">
+<h2>Sửa giao dịch</h2>
+<form method="POST" action="/transactions/{{transaction._id}}?_method=PUT">
+
+    <!-- TYPE -->
+    <div class="mb-3">
+        <label>Loại giao dịch</label>
+
+        <div>
+            <input type="radio" name="type" value="expense"
+                {{#if (eq transaction.type "expense")}}checked{{/if}}>
+            Chi tiêu
+        </div>
+
+        <div>
+            <input type="radio" name="type" value="income"
+                {{#if (eq transaction.type "income")}}checked{{/if}}>
+            Thu nhập
+        </div>
+    </div>
+
+    <!-- DATE -->
+    <div class="mb-3">
+        <label>Ngày</label>
+        <input type="date"
+               name="date"
+               class="form-control"
+               value="{{transaction.dateInput}}">
+    </div>
+
+    <!-- AMOUNT -->
+    <div class="mb-3">
+        <label>Số tiền</label>
+        <input type="text"
+               name="amount"
+               class="form-control"
+               value="{{transaction.amount}}">
+    </div>
+
+    <!-- CATEGORY ⭐ FIX CHÍNH -->
+    <div class="mb-3">
+        <label>Danh mục</label>
+
+        <select name="category" class="form-select">
+            {{#each categories}}
+                <option value="{{this._id}}"
+                    {{#if (eq this._id ../transaction.category)}}selected{{/if}}>
+                    {{this.name}}
+                </option>
+            {{/each}}
+        </select>
+    </div>
+
+    <!-- NOTE -->
+    <div class="mb-3">
+        <label>Ghi chú</label>
+        <textarea name="note" class="form-control">
+            {{transaction.note}}
+        </textarea>
+    </div>
+
+    <button class="btn btn-primary">Cập nhật</button>
+</form>
+</div>

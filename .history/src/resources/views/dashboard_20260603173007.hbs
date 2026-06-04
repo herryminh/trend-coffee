@@ -1,0 +1,83 @@
+<h2>📊 Doanh thu</h2>
+
+<!-- FILTER -->
+<form method="GET" class="mb-3">
+    <select name="filter" class="form-select" onchange="this.form.submit()">
+
+        <option value="">Tất cả</option>
+        <option value="week" {{#if (eq filter "week")}}selected{{/if}}>7 ngày gần đây</option>
+        <option value="month" {{#if (eq filter "month")}}selected{{/if}}>Tháng này</option>
+        <option value="year" {{#if (eq filter "year")}}selected{{/if}}>Năm nay</option>
+        <option value="last_year" {{#if (eq filter "last_year")}}selected{{/if}}>Năm trước</option>
+
+    </select>
+</form>
+
+<!-- KPI -->
+<div class="row mb-4">
+
+    <div class="col">
+        <div class="card p-3">
+            <h5>Thu nhập</h5>
+            <h3 style="color:green">{{income}}</h3>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card p-3">
+            <h5>Chi tiêu</h5>
+            <h3 style="color:red">{{expense}}</h3>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card p-3">
+            <h5>Lợi nhuận</h5>
+
+            {{#if (gte profit 0)}}
+                <h3 style="color:green">+{{profit}}</h3>
+            {{else}}
+                <h3 style="color:red">{{profit}}</h3>
+            {{/if}}
+
+        </div>
+    </div>
+
+</div>
+
+<!-- TABLE -->
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Ngày</th>
+            <th>Danh mục</th>
+            <th>Loại</th>
+            <th>Số tiền</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {{#each transactions}}
+        <tr>
+            <td>{{this.date}}</td>
+            <td>{{this.category.name}}</td>
+
+            <td>
+                {{#if (eq this.type "income")}}
+                    <span style="color:green">Thu</span>
+                {{else}}
+                    <span style="color:red">Chi</span>
+                {{/if}}
+            </td>
+
+            <td>
+                {{#if (eq this.type "income")}}
+                    <span style="color:green">+{{this.amount}}</span>
+                {{else}}
+                    <span style="color:red">-{{this.amount}}</span>
+                {{/if}}
+            </td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>

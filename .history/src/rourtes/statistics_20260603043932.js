@@ -1,0 +1,1 @@
+router.get('../app/controllers/statisticsController.js', statisticsController.index);

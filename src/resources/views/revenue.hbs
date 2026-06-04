@@ -1,0 +1,53 @@
+<div class="container-fluid py-4" style="max-width: 1100px; margin: 0 auto;">
+
+    <div class="d-flex align-items-center mb-4">
+        <h2 class="mb-0 fw-bold text-dark">
+            💰 Khoản thu nhập
+        </h2>
+    </div>
+
+    <div class="card border border-light-subtle shadow-sm rounded-3 overflow-hidden">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                
+                <table class="table table-bordered table-hover align-middle mb-0" style="border-color: #eaedf1;">
+                    
+                    <thead class="table-dark">
+                        <tr>
+                            <th class="py-3 px-4 text-white">Ngày</th>
+                            <th class="py-3 px-4 text-white">Danh mục</th>
+                            <th class="py-3 px-4 text-white text-end" style="width: 20%;">Số tiền</th>
+                            <th class="py-3 px-4 text-white">Ghi chú</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {{#if transactions.length}}
+                            {{#each transactions}}
+                            <tr>
+                                <td class="py-3 px-4 fw-medium text-secondary">{{this.date}}</td>
+                                
+                                <td class="py-3 px-4 fw-bold text-dark">{{this.category.name}}</td>
+                                
+                                <td class="py-3 px-4 text-end fw-bold fs-5 text-success">
+                                    +{{formatCurrency this.amount}}
+                                </td>
+                                
+                                <td class="py-3 px-4 text-secondary">{{this.note}}</td>
+                            </tr>
+                            {{/each}}
+                        {{else}}
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-5 fw-bold fs-5 bg-light">
+                                    📭 Chưa có dữ liệu thu nhập
+                                </td>
+                            </tr>
+                        {{/if}}
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>

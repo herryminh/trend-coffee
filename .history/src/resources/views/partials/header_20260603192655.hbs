@@ -1,0 +1,77 @@
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow py-2" style="background-color: #1a1e29; border-bottom: 2px solid #2d3344;">
+    <div class="container-fluid" style="max-width: 1100px; margin: 0 auto;">
+
+        <a class="navbar-brand d-flex align-items-center py-0" href="/">
+            <img src="/img/unnamed.png" alt="Logo" width="45" height="45" class="d-inline-block align-text-top rounded-circle border border-2 border-secondary">
+            <span class="ms-2 fw-bold text-white fs-5 d-none d-sm-inline" style="letter-spacing: 0.5px;">FinanceApp</span>
+        </a>
+
+        <button class="navbar-toggler border-secondary" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-2 align-items-lg-center">
+                
+                <li class="nav-item">
+                    <a class="nav-link fw-bold text-white-50 px-3 py-2 rounded link-light" href="/">
+                        🏠 Giao dịch
+                    </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a class="nav-link fw-bold text-white-50 px-3 py-2 rounded link-light" href="/categories">
+                        📁 Khoản chi
+                    </a>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link fw-bold text-white-50 px-3 py-2 dropdown-toggle rounded link-light"
+                       href="#"
+                       role="button"
+                       data-bs-toggle="dropdown"
+                       aria-expanded="false">
+                        📊 Chi tiết
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg rounded-3 mt-2 p-2" style="min-width: 190px; background-color: #242936;">
+                        <li>
+                            <a class="dropdown-item py-2 rounded fw-bold text-white-50 link-light" href="/statistics">📈 Thống kê</a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item py-2 rounded fw-bold text-danger" href="/statistics/expenses">📉 Đã chi</a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item py-2 rounded fw-bold text-success" href="/statistics/revenue">💰 Đã thu</a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item py-2 rounded fw-bold text-info" href="/statistics/dashboard">📊 Dashboard</a>
+                        </li>
+                        <li><hr class="dropdown-divider my-2" style="border-color: #383f52;"></li>
+                        <li>
+                            <a class="dropdown-item py-2 rounded fw-bold text-warning" href="#">🚪 Đăng xuất</a>
+                        </li>
+                    </ul>
+                </li>
+                
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<style>
+    .navbar-dark .navbar-nav .nav-link.link-light:hover {
+        color: #fff !important;
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+    .dropdown-menu .dropdown-item:hover {
+        background-color: rgba(255, 255, 255, 0.08) !important;
+        color: #fff !important;
+    }
+</style>

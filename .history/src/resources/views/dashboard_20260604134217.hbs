@@ -1,0 +1,289 @@
+<div class="container-fluid py-4" style="max-width: 1100px; margin: 0 auto;">
+
+    <div class="d-flex align-items-center mb-4">
+        <h2 class="mb-0 fw-bold text-dark">
+            📊 Dashboard Doanh thu
+        </h2>
+    </div>
+
+    <div class="card shadow-sm border mb-4 rounded-3">
+        <div class="card-body p-4 bg-white rounded-3">
+            <form action="/statistics/dashboard" method="GET" class="row g-3 align-items-end">
+                <div class="col-md-4">
+                    <label class="form-label fw-bold text-dark mb-1">Từ ngày:</label>
+                    <input type="date" class="form-control border-secondary" name="fromDate" value="{{fromDate}}">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-bold text-dark mb-1">Đến ngày:</label>
+                    <input type="date" class="form-control border-secondary" name="toDate" value="{{toDate}}">
+                </div>
+                <div class="col-md-4">
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary fw-bold flex-grow-1 shadow-sm">
+                            🔍 Lọc dữ liệu
+                        </button>
+                        <a href="/statistics/dashboard" class="btn btn-secondary shadow-sm" title="Reset">Reset</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="card border-2 border-success shadow-sm rounded-3 h-100">
+                <div class="card-body py-4 text-center">
+                    <div class="text-success fw-bold text-uppercase mb-2" style="font-size: 0.9rem; letter-spacing: 0.5px;">💰 Thu nhập</div>
+                    <h2 class="mb-0 text-success fw-extrabold">{{formatCurrency income}}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-2 border-danger shadow-sm rounded-3 h-100">
+                <div class="card-body py-4 text-center">
+                    <div class="text-danger fw-bold text-uppercase mb-2" style="font-size: 0.9rem; letter-spacing: 0.5px;">💸 Chi tiêu</div>
+                    <h2 class="mb-0 text-danger fw-extrabold">{{formatCurrency expense}}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            {{#if isProfitPositive}}
+                <div class="card border-2 border-success shadow-sm rounded-3 h-100">
+                    <div class="card-body py-4 text-center">
+                        <div class="text-success fw-bold text-uppercase mb-2" style="font-size: 0.9rem; letter-spacing: 0.5px;">📊 Lợi nhuận</div>
+                        <h2 class="mb-0 text-success fw-extrabold">+{{formatCurrency profit}}</h2>
+                    </div>
+                </div>
+            {{else}}
+                <div class="card border-2 border-danger shadow-sm rounded-3 h-100">
+                    <div class="card-body py-4 text-center">
+                        <div class="text-danger fw-bold text-uppercase mb-2" style="font-size: 0.9rem; letter-spacing: 0.5px;">📊 Lợi nhuận</div>
+                        <h2 class="mb-0 text-danger fw-extrabold">-{{formatCurrency profit}}</h2>
+                    </div>
+                </div>
+            {{/if}}
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-lg-7">
+            <div class="card border border-light-subtle shadow-sm rounded-3 h-100">
+                <div class="card-header bg-white py-3 border-0">
+                    <h5 class="card-title mb-0 fw-bold text-dark">📊 Thu Chi các tuần của tháng này</h5>
+                </div>
+                <div class="card-body p-4 pt-0">
+                    <div style="position: relative; height: 300px; width: 100%;">
+                        <canvas id="chartWeeklyInOut"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card border border-light-subtle shadow-sm rounded-3 h-100">
+                <div class="card-header bg-white py-3 border-0">
+                    <h5 class="card-title mb-0 fw-bold text-dark">🔄 Tỷ trọng Thu / Chi tuần này</h5>
+                </div>
+                <div class="card-body p-4 pt-0 text-center">
+                    <div style="position: relative; height: 300px; width: 100%; display: inline-block;">
+                        <canvas id="chartWeeklyRatio"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <div class="card border border-light-subtle shadow-sm rounded-3">
+                <div class="card-header bg-white py-3 border-0">
+                    <h5 class="card-title mb-0 fw-bold text-dark">📅 So sánh lợi nhuận 5 tháng gần nhất</h5>
+                </div>
+                <div class="card-body p-4 pt-0">
+                    <div style="position: relative; height: 320px; width: 100%;">
+                        <canvas id="chartProfit5Months"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border border-light-subtle shadow-sm rounded-3 overflow-hidden">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle mb-0" style="border-color: #eaedf1;">
+                    <thead class="table-dark">
+                        <tr>
+                            <th class="py-3 px-4 text-white">Ngày</th>
+                            <th class="py-3 px-4 text-white">Danh mục</th>
+                            <th class="py-3 px-4 text-white text-center" style="width: 15%;">Loại</th>
+                            <th class="py-3 px-4 text-white text-end" style="width: 25%;">Số tiền</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{#if transactions.length}}
+                            {{#each transactions}}
+                            <tr>
+                                <td class="py-3 px-4 fw-medium text-secondary">{{this.date}}</td>
+                                <td class="py-3 px-4 fw-bold text-dark">{{this.category.name}}</td>
+                                <td class="py-3 px-4 text-center">
+                                    {{#if (eq this.type "income")}}
+                                        <span class="badge bg-success px-3 py-2 fw-bold text-uppercase">Thu</span>
+                                    {{else}}
+                                        <span class="badge bg-danger px-3 py-2 fw-bold text-uppercase">Chi</span>
+                                    {{/if}}
+                                </td>
+                                <td class="py-3 px-4 text-end fw-bold fs-5">
+                                    {{#if (eq this.type "income")}}
+                                        <span class="text-success">+{{formatCurrency this.amount}}</span>
+                                    {{else}}
+                                        <span class="text-danger">-{{formatCurrency this.amount}}</span>
+                                    {{/if}}
+                                </td>
+                            </tr>
+                            {{/each}}
+                        {{else}}
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-5 fw-bold fs-5 bg-light">
+                                    📭 Không có dữ liệu giao dịch
+                                </td>
+                            </tr>
+                        {{/if}}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<input type="hidden" id="data-labelsWeeks" value="{{labelsWeeks}}">
+<input type="hidden" id="data-weeksIncome" value="{{dataWeeksIncome}}">
+<input type="hidden" id="data-weeksExpense" value="{{dataWeeksExpense}}">
+
+<input type="hidden" id="data-weekIncome" value="{{currentWeekIncome}}">
+<input type="hidden" id="data-weekExpense" value="{{currentWeekExpense}}">
+<input type="hidden" id="data-labels5Months" value="{{labels5Months}}">
+<input type="hidden" id="data-profit5Months" value="{{dataProfit5Months}}">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const formatValue = (value) => {
+        return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(value);
+    };
+
+    // Đọc dữ liệu an toàn từ thẻ ẩn bằng JS thuần
+    const labelsWeeks = JSON.parse(document.getElementById('data-labelsWeeks').value || "[]");
+    const dataWeeksIncome = JSON.parse(document.getElementById('data-weeksIncome').value || "[]");
+    const dataWeeksExpense = JSON.parse(document.getElementById('data-weeksExpense').value || "[]");
+
+    const currentWeekIncome = Number(document.getElementById('data-weekIncome').value) || 0;
+    const currentWeekExpense = Number(document.getElementById('data-weekExpense').value) || 0;
+
+    const labels5Months = JSON.parse(document.getElementById('data-labels5Months').value || "[]");
+    const dataProfit5Months = JSON.parse(document.getElementById('data-profit5Months').value || "[]");
+
+    // =========================================================
+    // KHỞI TẠO BIỂU ĐỒ 1: THU CHI CÁC TUẦN TRONG THÁNG (CỘT ĐÔI)
+    // =========================================================
+    const ctxWeeklyInOut = document.getElementById('chartWeeklyInOut').getContext('2d');
+    new Chart(ctxWeeklyInOut, {
+        type: 'bar',
+        data: {
+            labels: labelsWeeks,
+            datasets: [
+                {
+                    label: 'Tổng Thu',
+                    data: dataWeeksIncome,
+                    backgroundColor: 'rgba(40, 167, 69, 0.85)',
+                    borderColor: '#28a745',
+                    borderWidth: 1,
+                    borderRadius: 4
+                },
+                {
+                    label: 'Tổng Chi',
+                    data: dataWeeksExpense,
+                    backgroundColor: 'rgba(220, 53, 69, 0.85)',
+                    borderColor: '#dc3545',
+                    borderWidth: 1,
+                    borderRadius: 4
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'top' },
+                tooltip: { callbacks: { label: (ctx) => ` ${ctx.dataset.label}: ${formatValue(ctx.raw)}` } }
+            },
+            scales: { 
+                y: { ticks: { callback: (val) => val.toLocaleString('vi-VN') + ' đ' } } 
+            }
+        }
+    });
+
+    // =========================================================
+    // KHỞI TẠO BIỂU ĐỒ 2: TỶ TRỌNG THU CHI TUẦN NÀY (DOUGHNUT)
+    // =========================================================
+    const ctxWeekly = document.getElementById('chartWeeklyRatio').getContext('2d');
+    new Chart(ctxWeekly, {
+        type: 'doughnut',
+        data: {
+            labels: ['Tổng Thu Tuần', 'Tổng Chi Tuần'],
+            datasets: [{
+                data: [currentWeekIncome, currentWeekExpense],
+                backgroundColor: ['#28a745', '#dc3545'],
+                hoverOffset: 5
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'bottom' },
+                tooltip: { callbacks: { label: (ctx) => ' ' + formatValue(ctx.raw) } }
+            }
+        }
+    });
+
+    // =========================================================
+    // KHỞI TẠO BIỂU ĐỒ 3: SO SÁNH 5 THÁNG GẦN NHẤT
+    // =========================================================
+    const ctx5Months = document.getElementById('chartProfit5Months').getContext('2d');
+    new Chart(ctx5Months, {
+        type: 'bar',
+        data: {
+            labels: labels5Months,
+            datasets: [
+                {
+                    type: 'line',
+                    label: 'Đường xu hướng',
+                    data: dataProfit5Months,
+                    borderColor: '#0d6efd',
+                    borderWidth: 2,
+                    pointBackgroundColor: '#0d6efd',
+                    tension: 0.15,
+                    fill: false
+                },
+                {
+                    label: 'Lợi nhuận Tháng',
+                    data: dataProfit5Months,
+                    backgroundColor: dataProfit5Months.map(v => v >= 0 ? 'rgba(40, 167, 69, 0.2)' : 'rgba(220, 53, 69, 0.1)'),
+                    borderColor: dataProfit5Months.map(v => v >= 0 ? '#28a745' : '#dc3545'),
+                    borderWidth: 1,
+                    borderRadius: 4
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'top' },
+                tooltip: { callbacks: { label: (ctx) => ' ' + formatValue(ctx.raw) } }
+            },
+            scales: { 
+                y: { ticks: { callback: (val) => val.toLocaleString('vi-VN') + ' đ' } } 
+            }
+        }
+    });
+</script>

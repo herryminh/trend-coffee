@@ -1,0 +1,35 @@
+<form method="GET" class="mb-3">
+    <select name="filter" class="form-select" onchange="this.form.submit()">
+
+        <option value="">Tất cả</option>
+
+        <!-- Tuần này -->
+        <option value="week" {{#if (eq filter "week")}}selected{{/if}}>
+            Tuần này
+        </option>
+
+        <!-- 📅 THÁNG 1 - 12 -->
+        <option value="month_1"  {{#if (eq filter "month_1")}}selected{{/if}}>Tháng 1</option>
+        <option value="month_2"  {{#if (eq filter "month_2")}}selected{{/if}}>Tháng 2</option>
+        <option value="month_3"  {{#if (eq filter "month_3")}}selected{{/if}}>Tháng 3</option>
+        <option value="month_4"  {{#if (eq filter "month_4")}}selected{{/if}}>Tháng 4</option>
+        <option value="month_5"  {{#if (eq filter "month_5")}}selected{{/if}}>Tháng 5</option>
+        <option value="month_6"  {{#if (eq filter "month_6")}}selected{{/if}}>Tháng 6</option>
+        <option value="month_7"  {{#if (eq filter "month_7")}}selected{{/if}}>Tháng 7</option>
+        <option value="month_8"  {{#if (eq filter "month_8")}}selected{{/if}}>Tháng 8</option>
+        <option value="month_9"  {{#if (eq filter "month_9")}}selected{{/if}}>Tháng 9</option>
+        <option value="month_10" {{#if (eq filter "month_10")}}selected{{/if}}>Tháng 10</option>
+        <option value="month_11" {{#if (eq filter "month_11")}}selected{{/if}}>Tháng 11</option>
+        <option value="month_12" {{#if (eq filter "month_12")}}selected{{/if}}>Tháng 12</option>
+
+        <!-- Năm -->
+        <option value="year" {{#if (eq filter "year")}}selected{{/if}}>
+            Năm nay
+        </option>
+
+        <option value="last_year" {{#if (eq filter "last_year")}}selected{{/if}}>
+            Năm trước
+        </option>
+
+    </select>
+</form>

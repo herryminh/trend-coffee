@@ -1,0 +1,65 @@
+<div class="card shadow p-4 m-5">
+    <h2>Thống kê giao dịch</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Ngày</th>
+            <th>Danh mục</th>
+            <th>Số tiền</th>
+            <th>Ghi chú</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {{#each transactions}}
+        <tr>
+            <!-- NGÀY -->
+            <td>{{this.date}}</td>
+
+            <!-- CATEGORY -->
+            <td>
+                {{this.category.name}}
+            </td>
+
+            <!-- AMOUNT (xanh/đỏ) -->
+            <td>
+                {{#if (eq this.type "income")}}
+                    <span style="color:green">
+                        +{{this.amount}}
+                    </span>
+                {{else}}
+                    <span style="color:red">
+                        -{{this.amount}}
+                    </span>
+                {{/if}}
+            </td>
+
+            <!-- NOTE -->
+            <td>{{this.note}}</td>
+
+            <!-- ACTION -->
+            <td>
+                <!-- SỬA -->
+                <a href="/transactions/{{this._id}}/edit"
+                   class="btn btn-warning btn-sm">
+                    Sửa
+                </a>
+
+                <!-- XOÁ -->
+                <form action="/transactions/{{this._id}}?_method=DELETE"
+                      method="POST"
+                      style="display:inline;">
+                    <button class="btn btn-danger btn-sm"
+                            onclick="return confirm('Bạn có chắc muốn xoá?')">
+                        Xoá
+                    </button>
+                </form>
+            </td>
+
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+</div>

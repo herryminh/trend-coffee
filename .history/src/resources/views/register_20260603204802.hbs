@@ -1,0 +1,20 @@
+<h2>Đăng ký tài khoản</h2>
+
+<form method="POST" action="/register">
+
+    <input type="text" name="name" class="form-control mb-2" placeholder="Họ tên">
+
+    <input type="text" name="userName" class="form-control mb-2" placeholder="Username">
+
+    <input type="password" name="password" class="form-control mb-2" placeholder="Mật khẩu">
+
+    <input type="text" name="phoneNumber" class="form-control mb-2" placeholder="Số điện thoại">
+
+    <input type="email" name="email" class="form-control mb-2" placeholder="Email">
+
+    <button class="btn btn-primary">Đăng ký</button>
+</form>
+
+{{#if error}}
+    <p style="color:red">{{error}}</p>
+{{/if}}

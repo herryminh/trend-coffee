@@ -1,0 +1,134 @@
+<div class="container-fluid py-4" style="max-width: 1100px; margin: 0 auto;">
+
+    <div class="d-flex align-items-center mb-4">
+        <h2 class="mb-0 fw-bold text-dark">
+            📊 Dashboard Doanh thu
+        </h2>
+    </div>
+
+    <div class="card shadow-sm border mb-4 rounded-3">
+        <div class="card-body p-4 bg-white rounded-3">
+            <form action="/statistics/dashboard" method="GET" class="row g-3 align-items-end">
+                
+                <div class="col-md-4">
+                    <label class="form-label fw-bold text-dark mb-1">Từ ngày:</label>
+                    <input type="date"
+                           class="form-control border-secondary"
+                           name="fromDate"
+                           value="{{fromDate}}">
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-bold text-dark mb-1">Đến ngày:</label>
+                    <input type="date"
+                           class="form-control border-secondary"
+                           name="toDate"
+                           value="{{toDate}}">
+                </div>
+
+                <div class="col-md-4">
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary fw-bold flex-grow-1 shadow-sm">
+                            🔍 Lọc dữ liệu
+                        </button>
+                        <a href="/statistics/dashboard" class="btn btn-secondary shadow-sm" title="Reset">
+                            Reset
+                        </a>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        
+        <div class="col-md-4">
+            <div class="card border-2 border-success shadow-sm rounded-3 h-100">
+                <div class="card-body py-4 text-center">
+                    <div class="text-success fw-bold text-uppercase mb-2" style="font-size: 0.9rem; letter-spacing: 0.5px;">💰 Thu nhập</div>
+                    <h2 class="mb-0 text-success fw-extrabold">{{formatCurrency income}}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-2 border-danger shadow-sm rounded-3 h-100">
+                <div class="card-body py-4 text-center">
+                    <div class="text-danger fw-bold text-uppercase mb-2" style="font-size: 0.9rem; letter-spacing: 0.5px;">💸 Chi tiêu</div>
+                    <h2 class="mb-0 text-danger fw-extrabold">{{formatCurrency expense}}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            {{#if isProfitPositive}}
+                <div class="card border-2 border-success shadow-sm rounded-3 h-100">
+                    <div class="card-body py-4 text-center">
+                        <div class="text-success fw-bold text-uppercase mb-2" style="font-size: 0.9rem; letter-spacing: 0.5px;">📊 Lợi nhuận</div>
+                        <h2 class="mb-0 text-success fw-extrabold">+{{formatCurrency profit}}</h2>
+                    </div>
+                </div>
+            {{else}}
+                <div class="card border-2 border-danger shadow-sm rounded-3 h-100">
+                    <div class="card-body py-4 text-center">
+                        <div class="text-danger fw-bold text-uppercase mb-2" style="font-size: 0.9rem; letter-spacing: 0.5px;">📊 Lợi nhuận</div>
+                        <h2 class="mb-0 text-danger fw-extrabold">-{{formatCurrency profit}}</h2>
+                    </div>
+                </div>
+            {{/if}}
+        </div>
+
+    </div>
+
+    <div class="card border border-light-subtle shadow-sm rounded-3 overflow-hidden">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle mb-0" style="border-color: #eaedf1;">
+                    
+                    <thead class="table-dark">
+                        <tr>
+                            <th class="py-3 px-4 text-white">Ngày</th>
+                            <th class="py-3 px-4 text-white">Danh mục</th>
+                            <th class="py-3 px-4 text-white text-center" style="width: 15%;">Loại</th>
+                            <th class="py-3 px-4 text-white text-end" style="width: 25%;">Số tiền</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {{#if transactions.length}}
+                            {{#each transactions}}
+                            <tr>
+                                <td class="py-3 px-4 fw-medium text-secondary">{{this.date}}</td>
+                                <td class="py-3 px-4 fw-bold text-dark">{{this.category.name}}</td>
+                                <td class="py-3 px-4 text-center">
+                                    {{#if (eq this.type "income")}}
+                                        <span class="badge bg-success px-3 py-2 fw-bold text-uppercase">Thu</span>
+                                    {{else}}
+                                        <span class="badge bg-danger px-3 py-2 fw-bold text-uppercase">Chi</span>
+                                    {{/if}}
+                                </td>
+                                <td class="py-3 px-4 text-end fw-bold fs-5">
+                                    {{#if (eq this.type "income")}}
+                                        <span class="text-success">+{{formatCurrency this.amount}}</span>
+                                    {{else}}
+                                        <span class="text-danger">-{{formatCurrency this.amount}}</span>
+                                    {{/if}}
+                                </td>
+                            </tr>
+                            {{/each}}
+                        {{else}}
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-5 fw-bold fs-5 bg-light">
+                                    📭 Không có dữ liệu giao dịch
+                                </td>
+                            </tr>
+                        {{/if}}
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>

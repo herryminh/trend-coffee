@@ -1,0 +1,13 @@
+
+const siteRouters = require('./site');
+const statisticsRouter = require('./statistics');
+cónst categoryRouter = require('./category');
+
+// const { ensureAuthenticated } = require('../middleware/authMiddleware');
+function route(app) {
+    app.use('/statistics', statisticsRouter);
+    app.use('/categories', categoryRouter);
+    app.use('/' , siteRouters);
+
+}
+module.exports = route;

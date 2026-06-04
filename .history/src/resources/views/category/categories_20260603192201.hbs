@@ -1,0 +1,67 @@
+<div class="container-fluid py-4" style="max-width: 1100px; margin: 0 auto;">
+
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <h2 class="mb-0 fw-bold text-dark">
+            📁 Danh mục thu chi
+        </h2>
+        <a href="/categories/create" class="btn btn-primary fw-bold px-4 py-2 shadow-sm">
+            ➕ Thêm danh mục
+        </a>
+    </div>
+
+    <div class="card border border-light-subtle shadow-sm rounded-3 overflow-hidden">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                
+                <table class="table table-bordered table-hover align-middle mb-0" style="border-color: #eaedf1;">
+                    
+                    <thead class="table-dark">
+                        <tr>
+                            <th class="py-3 px-4 text-white">Tên danh mục</th>
+                            <th class="py-3 px-4 text-white text-center" style="width: 25%;">Loại</th>
+                            <th class="py-3 px-4 text-white text-center" style="width: 20%;">Hành động</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {{#if categories.length}}
+                            {{#each categories}}
+                            <tr>
+                                <td class="py-3 px-4 fw-bold text-dark">{{this.name}}</td>
+
+                                <td class="py-3 px-4 text-center">
+                                    {{#if (eq this.type "income")}}
+                                        <span class="badge bg-success px-3 py-2 fw-bold text-uppercase" style="letter-spacing: 0.5px;">Thu</span>
+                                    {{else}}
+                                        <span class="badge bg-danger px-3 py-2 fw-bold text-uppercase" style="letter-spacing: 0.5px;">Chi</span>
+                                    {{/if}}
+                                </td>
+
+                                <td class="py-3 px-4 text-center">
+                                    <form method="POST"
+                                          action="/categories/{{this._id}}?_method=DELETE"
+                                          class="m-0">
+                                        <button class="btn btn-danger btn-sm fw-bold px-3 shadow-sm"
+                                                onclick="return confirm('Bạn có chắc muốn xoá?')">
+                                            Xoá
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {{/each}}
+                        {{else}}
+                            <tr>
+                                <td colspan="3" class="text-center text-muted py-5 fw-bold fs-5 bg-light">
+                                    📭 Chưa có danh mục nào được tạo
+                                </td>
+                            </tr>
+                        {{/if}}
+                    </tbody>
+
+                </table>
+                
+            </div>
+        </div>
+    </div>
+
+</div>

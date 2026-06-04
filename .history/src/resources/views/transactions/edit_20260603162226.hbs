@@ -1,0 +1,24 @@
+edit(req, res, next) {
+    Promise.all([
+        Transaction.findById(req.params.id),
+        Category.find({})
+    ])
+    .then(([transaction, categories]) => {
+
+        transaction = transaction.toObject();
+
+        // ⭐ CHỈ FORMAT CHO INPUT, KHÔNG XOÁ DATA GỐC
+        const rawDate = transaction.date;
+
+        transaction.dateInput = rawDate
+            ? rawDate.toISOString().split('T')[0]
+            : '';
+
+        res.render('transactions/edit', {
+            transaction,
+            categories: multipleMongooseToObject(categories)
+        });
+
+    })
+    .catch(next);
+}

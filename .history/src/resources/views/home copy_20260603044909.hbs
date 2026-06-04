@@ -1,0 +1,24 @@
+
+<h2>Danh sách giao dịch</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Loại</th>
+            <th>Danh mục</th>
+            <th>Số tiền</th>
+            <th>Ghi chú</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {{#each transactions}}
+        <tr>
+            <td>{{this.type}}</td>
+            <td>{{this.category}}</td>
+            <td>{{this.amount}}</td>
+            <td>{{this.note}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>

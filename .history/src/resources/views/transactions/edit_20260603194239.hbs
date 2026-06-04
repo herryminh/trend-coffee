@@ -1,0 +1,130 @@
+<div class="container-fluid py-5" style="max-width: 650px; margin: 0 auto;">
+
+    <div class="mb-4">
+        <h2 class="fw-bold text-dark">
+            📝 Chỉnh sửa giao dịch
+        </h2>
+        <p class="text-secondary mb-0">Cập nhật lại thông tin chính xác cho dòng tiền của bạn</p>
+    </div>
+
+    <div class="card border border-light-subtle shadow rounded-3 overflow-hidden">
+        
+        <div class="bg-warning" style="height: 5px;"></div>
+
+        <div class="card-body p-4 bg-white">
+            
+            <form method="POST" action="/transactions/{{transaction._id}}?_method=PUT">
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold text-dark mb-2">Loại giao dịch</label>
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <input type="radio" class="btn-check" name="type" id="type-expense" value="expense" 
+                                   {{#if (eq transaction.type "expense")}}checked{{/if}} autocomplete="off">
+                            <label class="btn btn-outline-danger w-100 py-2.5 fw-bold text-uppercase shadow-sm" for="type-expense">
+                                💸 Chi tiêu
+                            </label>
+                        </div>
+                        <div class="col-6">
+                            <input type="radio" class="btn-check" name="type" id="type-income" value="income" 
+                                   {{#if (eq transaction.type "income")}}checked{{/if}} autocomplete="off">
+                            <label class="btn btn-outline-success w-100 py-2.5 fw-bold text-uppercase shadow-sm" for="type-income">
+                                💰 Thu nhập
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold text-dark mb-1">Số tiền</label>
+                    <div class="input-group">
+                        <input type="text"
+                               id="amount"
+                               name="amount"
+                               class="form-control border-secondary py-2.5 fw-bold text-dark fs-4 text-end pe-3"
+                               value="{{transaction.amount}}"
+                               placeholder="0"
+                               required>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold text-dark mb-1">Ngày giao dịch</label>
+                        <input type="date" 
+                               class="form-control border-secondary py-2" 
+                               name="date"
+                               value="{{transaction.dateInput}}"
+                               required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold text-dark mb-1">Danh mục</label>
+                        <select class="form-select border-secondary py-2 fw-medium text-dark" name="category" required>
+                            {{#each categories}}
+                                <option value="{{this._id}}" {{#if (eq this._id ../transaction.category)}}selected{{/if}}>
+                                    📂 {{this.name}}
+                                </option>
+                            {{/each}}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold text-dark mb-1">Ghi chú / Chi tiết</label>
+                    <textarea class="form-control border-secondary p-3" 
+                              rows="3" 
+                              name="note" 
+                              placeholder="Nhập ghi chú...">{{transaction.note}}</textarea>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <a href="/statistics" class="btn btn-secondary fw-bold py-2.5 flex-grow-1">
+                        Hủy bỏ
+                    </a>
+                    <button type="submit" class="btn btn-primary fw-bold py-2.5 flex-grow-1 shadow-sm">
+                        💾 Cập nhật giao dịch
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+<script>
+const amountInput = document.getElementById("amount");
+
+// Hàm xử lý định dạng chung
+function formatInputValue(input) {
+    let value = input.value.replace(/\D/g, "");
+    if (!value) {
+        input.value = "";
+        return;
+    }
+    input.value = Number(value).toLocaleString("vi-VN");
+}
+
+// Định dạng ngay khi vừa tải trang để số tiền hiển thị đẹp luôn
+if (amountInput.value) {
+    formatInputValue(amountInput);
+    if (!amountInput.value.includes("đ")) {
+        amountInput.value += " đ";
+    }
+}
+
+// Định dạng khi người dùng gõ
+amountInput.addEventListener("input", function () {
+    formatInputValue(this);
+});
+
+amountInput.addEventListener("blur", function () {
+    if (this.value && !this.value.includes("đ")) {
+        this.value += " đ";
+    }
+});
+
+amountInput.addEventListener("focus", function () {
+    this.value = this.value.replace(" đ", "");
+});
+</script>

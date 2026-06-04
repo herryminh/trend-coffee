@@ -1,0 +1,90 @@
+<div class="container-fluid py-5 d-flex flex-column justify-content-center" style="max-width: 420px; min-height: 80vh; margin: 0 auto;">
+
+    <div class="text-center mb-4">
+        <div class="d-inline-flex align-items-center justify-content-center bg-dark text-white rounded-circle mb-3 shadow-sm" style="width: 60px; height: 60px;">
+            <span class="fs-3 fw-bold">💰</span>
+        </div>
+        <h2 class="fw-extrabold text-dark mb-1" style="letter-spacing: -0.5px;">FinanceApp</h2>
+        <p class="text-secondary fw-medium mb-0" style="font-size: 0.95rem;">Quản lý chi tiêu thông minh & hiệu quả</p>
+    </div>
+
+    <div class="card border border-light-subtle shadow-lg rounded-4 overflow-hidden bg-white">
+        <div style="height: 6px; background: linear-gradient(90deg, #1a1e29, #2d3344);"></div>
+        
+        <div class="card-body p-4 sm-p-5">
+
+            {{#if error}}
+                <div class="alert alert-danger d-flex align-items-center justify-content-center py-2.5 px-3 border-0 rounded-3 mb-4 fw-bold text-center style-alert" role="alert">
+                    <span>❌ {{error}}</span>
+                </div>
+            {{/if}}
+
+            <form method="POST" action="/login">
+                
+                <div class="mb-3">
+                    <label class="form-label fw-bold text-dark mb-1" style="font-size: 0.9rem;">Tên tài khoản</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-secondary text-secondary pe-2">👤</span>
+                        <input type="text" 
+                               name="userName" 
+                               class="form-control border-secondary py-2.5 fw-semibold text-dark custom-input" 
+                               placeholder="Nhập tên tài khoản" 
+                               value="{{userName}}"
+                               required>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold text-dark mb-1" style="font-size: 0.9rem;">Mật khẩu</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-secondary text-secondary pe-2">🔒</span>
+                        <input type="password" 
+                               name="password" 
+                               class="form-control border-secondary py-2.5 fw-semibold text-dark custom-input" 
+                               placeholder="Nhập mật khẩu" 
+                               required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-dark btn-lg w-100 fw-bold shadow py-2.5 fs-6 btn-login-submit">
+                    Đăng nhập hệ thống 🚪
+                </button>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #f8f9fa; /* Nền xám nhạt để khối Form màu trắng nổi bật hẳn lên */
+    }
+    
+    /* Làm mịn ô nhập liệu khi nhấn chuột vào (Focus) */
+    .custom-input:focus {
+        border-color: #1a1e29 !important;
+        box-shadow: 0 0 0 4px rgba(26, 30, 41, 0.1) !important;
+    }
+    
+    /* Thiết kế nút bấm tối màu đồng bộ với Header mới */
+    .btn-login-submit {
+        background-color: #1a1e29 !important;
+        border-color: #1a1e29 !important;
+        transition: all 0.2s ease-in-out;
+    }
+    
+    /* Hiệu ứng rê chuột vào nút bấm */
+    .btn-login-submit:hover {
+        background-color: #242936 !important;
+        border-color: #242936 !important;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(26, 30, 41, 0.2) !important;
+    }
+    
+    /* Làm đẹp thông báo lỗi */
+    .style-alert {
+        background-color: #fde8e8;
+        color: #e02424;
+        font-size: 0.9rem;
+    }
+</style>

@@ -1,0 +1,23 @@
+<h2>Khoản thu nhập</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Ngày</th>
+            <th>Danh mục</th>
+            <th>Số tiền</th>
+            <th>Ghi chú</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {{#each transactions}}
+        <tr>
+            <td>{{this.date}}</td>
+            <td>{{this.category.name}}</td>
+            <td style="color:green">+{{this.amount}}</td>
+            <td>{{this.note}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>

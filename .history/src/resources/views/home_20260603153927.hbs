@@ -1,0 +1,118 @@
+<div class="card shadow p-4">
+    <h3 class="mb-4">Thêm giao dịch</h3>
+
+    <form method="POST" action="/transactions/store">
+
+        <!-- Loại giao dịch -->
+        <div class="mb-3">
+            <label class="form-label">Loại giao dịch</label>
+
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="type" value="expense" checked>
+                <label class="form-check-label">Chi tiêu</label>
+            </div>
+
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="type" value="income">
+                <label class="form-check-label">Thu nhập</label>
+            </div>
+        </div>
+
+        <!-- Ngày -->
+        <div class="mb-3">
+            <label class="form-label">Ngày</label>
+            <input type="date" class="form-control" id="date" name="date">
+        </div>
+
+        <!-- Số tiền -->
+        <div class="mb-3">
+            <label class="form-label">Số tiền</label>
+            <input type="text" id="amount" name="amount" class="form-control" placeholder="Nhập số tiền">
+        </div>
+
+        <!-- Danh mục -->
+        <div class="mb-3">
+            <label class="form-label">Danh mục</label>
+
+            <select class="form-select" name="category">
+                {{#each categories}}
+                    <option value="{{this._id}}">
+                        {{this.name}}
+                    </option>
+                {{/each}}
+            </select>
+        </div>
+
+        <!-- Ghi chú -->
+        <div class="mb-3">
+            <label class="form-label">Ghi chú</label>
+            <textarea class="form-control" rows="3" name="note"></textarea>
+        </div>
+
+        <button class="btn btn-primary">Lưu giao dịch</button>
+    </form>
+</div>
+
+<hr>
+
+<h2>Danh sách giao dịch</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Ngày</th>
+            <th>Danh mục</th>
+            <th>Số tiền</th>
+            <th>Ghi chú</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {{#each transactions}}
+        <tr>
+            <td>{{this.date}}</td>
+
+            <td>
+                {{this.category.name}}
+            </td>
+
+            <td>
+                {{#if (eq this.type "income")}}
+                    <span style="color:green">+{{this.amount}}</span>
+                {{else}}
+                    <span style="color:red">-{{this.amount}}</span>
+                {{/if}}
+            </td>
+
+            <td>{{this.note}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+
+<script>
+document.getElementById("date").valueAsDate = new Date();
+
+const amount = document.getElementById("amount");
+
+amount.addEventListener("input", function () {
+    let value = this.value.replace(/\D/g, "");
+
+    if (!value) {
+        this.value = "";
+        return;
+    }
+
+    this.value = Number(value).toLocaleString("vi-VN");
+});
+
+amount.addEventListener("blur", function () {
+    if (this.value && !this.value.includes("đ")) {
+        this.value += " đ";
+    }
+});
+
+amount.addEventListener("focus", function () {
+    this.value = this.value.replace(" đ", "");
+});
+</script>

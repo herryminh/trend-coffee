@@ -1,0 +1,46 @@
+<div class="card shadow p-4 m-5">
+    <h2 class="mb-3">Danh mục</h2>
+
+    <a href="/categories/create" class="btn btn-primary mb-3 w-100">
+        + Thêm danh mục
+    </a>
+
+    <table class="table table-bordered align-middle">
+        <thead>
+            <tr>
+                <th>Tên</th>
+                <th>Loại</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {{#each categories}}
+            <tr>
+                <td>{{this.name}}</td>
+
+                <td>
+                    {{#if (eq this.type "income")}}
+                        <span class="text-success">Thu</span>
+                    {{else}}
+                        <span class="text-danger">Chi</span>
+                    {{/if}}
+                </td>
+
+                <!-- ⭐ ACTION -->
+                <td>
+                    <form method="POST"
+                          action="/categories/{{this._id}}?_method=DELETE"
+                          style="display:inline;">
+                        <button class="btn btn-danger btn-sm"
+                                onclick="return confirm('Bạn có chắc muốn xoá?')">
+                            Xoá
+                        </button>
+                    </form>
+                </td>
+
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+</div>

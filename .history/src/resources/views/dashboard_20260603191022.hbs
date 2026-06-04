@@ -1,0 +1,129 @@
+<h2 class="mb-4">📊 Dashboard Doanh thu</h2>
+
+<!-- FILTER -->
+<div class="container mt-4 pt-3">
+
+    <div class="card mb-4 shadow-sm border-0 bg-light">
+        <div class="card-body">
+
+            <form action="/statistics/dashboard" method="GET" class="row align-items-end">
+
+                <!-- Từ ngày -->
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <label class="form-label fw-bold text-primary">Từ ngày:</label>
+                    <input type="date"
+                           class="form-control"
+                           name="fromDate"
+                           value="{{fromDate}}">
+                </div>
+
+                <!-- Đến ngày -->
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <label class="form-label fw-bold text-primary">Đến ngày:</label>
+                    <input type="date"
+                           class="form-control"
+                           name="toDate"
+                           value="{{toDate}}">
+                </div>
+
+                <!-- Buttons -->
+                <div class="col-md-4">
+                    <button type="submit" class="btn btn-primary px-4">
+                        Lọc
+                    </button>
+
+                    <a href="/statistics/dashboard" class="btn btn-outline-secondary ms-2">
+                        Reset
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- KPI -->
+<div class="row mb-4">
+
+    <div class="col">
+        <div class="card p-3 shadow-sm">
+            <h6>💰 Thu nhập</h6>
+            <h3 style="color:green">{{income}}</h3>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card p-3 shadow-sm">
+            <h6>💸 Chi tiêu</h6>
+            <h3 style="color:red">{{expense}}</h3>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card p-3 shadow-sm">
+            <h6>📊 Lợi nhuận</h6>
+
+            {{#if isProfitPositive}}
+                <h3 style="color:green">+{{profit}}</h3>
+            {{else}}
+                <h3 style="color:red">{{profit}}</h3>
+            {{/if}}
+
+        </div>
+    </div>
+
+</div>
+
+<!-- TABLE -->
+<table class="table table-bordered table-hover">
+
+    <thead class="table-light">
+        <tr>
+            <th>Ngày</th>
+            <th>Danh mục</th>
+            <th>Loại</th>
+            <th>Số tiền</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {{#if transactions.length}}
+            {{#each transactions}}
+            <tr>
+
+                <td>{{this.createdAt}}</td>
+
+                <td>{{this.category.name}}</td>
+
+                <td>
+                    {{#if (eq this.type "income")}}
+                        <span class="text-success">Thu</span>
+                    {{else}}
+                        <span class="text-danger">Chi</span>
+                    {{/if}}
+                </td>
+
+                <td>
+                    {{#if (eq this.type "income")}}
+                        <span class="text-success">+{{this.amount}}</span>
+                    {{else}}
+                        <span class="text-danger">-{{this.amount}}</span>
+                    {{/if}}
+                </td>
+
+            </tr>
+            {{/each}}
+        {{else}}
+            <tr>
+                <td colspan="4" class="text-center text-muted">
+                    Không có dữ liệu
+                </td>
+            </tr>
+        {{/if}}
+
+    </tbody>
+
+</table>

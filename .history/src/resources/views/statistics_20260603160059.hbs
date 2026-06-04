@@ -1,0 +1,32 @@
+<h2>Danh sách giao dịch</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Thời gian</th>
+            <th>Danh mục</th>
+            <th>Số tiền</th>
+            <th>Ghi chú</th>
+        </tr>
+    </thead>
+
+    <tbody>
+            {{#each transactions}}
+    <tr>
+        <td>{{this.date}}</td>
+
+        <td>{{this.category.name}}</td>
+
+        <td>
+            {{#if (eq this.type "income")}}
+                <span style="color:green">+{{this.amount}}</span>
+            {{else}}
+                <span style="color:red">-{{this.amount}}</span>
+            {{/if}}
+        </td>
+
+        <td>{{this.note}}</td>
+    </tr>
+    {{/each}}
+    </tbody>
+</table>
